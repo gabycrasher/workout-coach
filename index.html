@@ -425,7 +425,7 @@ const REST_CARDIO=[['march',1,300]];
 const REST_ITEMS=[...REST_CARDIO,['catcow',2,8],['wgs',2,4],['quadstr',1,30],['hipflex',2,30],['hamstr',2,40],['calfstr',1,30],['shoulderstr',1,30],['chest',1,40],['deepsq',1,45],['child',1,60]];
 const mk=(id,name,tag,rest,items)=>({id,name,tag,rest,items:items.map(([e,s,r,kg])=>({id:e,sets:s,reps:r,rest,kg:kg??EX[e].kg}))});
 const BASE=[
- mk('full','Your full routine','All 13 moves you do now, 3 rounds each',60,[['pushup',3,30],['pullup',3,10],['legraise',3,12],['calf1',3,15],['squat',3,10],['deadhang',3,60],['curl',3,16],['press',3,10],['russian',3,24],['dips',3,8],['pistol',3,6],['reardelt',3,12],['skip1',3,100]]),
+ mk('full','Your full routine','All 13 moves you do now plus a few chin-ups, 3 rounds each',60,[['pushup',3,30],['pullup',3,10],['chinup',3,5],['legraise',3,12],['calf1',3,15],['squat',3,10],['deadhang',3,60],['curl',3,16],['press',3,10],['russian',3,24],['dips',3,8],['pistol',3,6],['reardelt',3,12],['skip1',3,100]]),
  mk('push','Push day','Chest, shoulders and triceps, plus a few pull-ups, chin-ups and curls',75,[['wide_pu',4,20],['decline_pu',4,15],['diamond_pu',4,15],['archer_pu',4,8],['pike_pu',4,10],['dips',4,10],['lateral',3,12],['close_pu',3,20],...PC_FIN]),
  mk('pull','Pull day','Back, rear delts, biceps and grip',75,[['pullup',4,10],['chinup',4,8],['row',4,12],['reardelt',4,15],['curl',4,16],['hammer',3,12],['superman',3,15],['deadhang',3,60]]),
  mk('legs','Leg day','Quads, glutes and calves, plus a few pull-ups, chin-ups and curls',75,[['squat',4,20],['pistol',4,6],['bulgarian',4,10],['lunge',3,12],['bridge',4,20],['calf1',4,20],['wallsit',3,60],['jumpsquat',3,15],...PC_FIN]),
@@ -510,6 +510,12 @@ if(!store.get('mig_pullcurl',false)){
   PC_DAYS.forEach(id=>{const o=overrides[id],b=BASE.find(p=>p.id===id);if(!o||!o.items||!b)return;
     PC_FIN.forEach(([ex])=>{if(!o.items.some(it=>it.id===ex))o.items.push(clone(b.items.find(it=>it.id===ex)))})});
   store.set('plans',overrides);store.set('mig_pullcurl',true);
+}
+/* once: an edited full routine also gets the chin-ups, right after the pull-ups */
+if(!store.get('mig_fullchin',false)){
+  const o=overrides.full,b=BASE.find(p=>p.id==='full');
+  if(o&&o.items&&b&&!o.items.some(it=>it.id==='chinup')){const at=o.items.findIndex(it=>it.id==='pullup');o.items.splice(at<0?o.items.length:at+1,0,clone(b.items.find(it=>it.id==='chinup')));store.set('plans',overrides)}
+  store.set('mig_fullchin',true);
 }
 /* once: an edited stretch day also gets the light cardio at the start */
 if(!store.get('mig_rest',false)){

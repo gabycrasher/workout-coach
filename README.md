@@ -5,7 +5,7 @@ A personal, phone-first workout app in one HTML file.
 **Live:** https://gabycrasher.github.io/workout-coach/
 
 - 14 workouts: push, pull, legs, core, shoulders, full routine, cardio, plus extras for hamstrings, shoulder health, power, grip, obliques and ankles
-- A few pull-ups, chin-ups and bicep curls at the end of push, legs, shoulders and core days, not just pull day
+- Chin-ups in every workout day: a few pull-ups, chin-ups and bicep curls at the end of push, legs, shoulders and core days, and chin-ups in the full routine too, not just pull day
 - Rest days in the rotation: a few minutes of light cardio, then a full-body stretch
 - 74 moves, each with an animated stick figure, form steps and common mistakes
 - Warm-up before each workout and a stretch after it, matched to the day (both can be turned off in Settings)
